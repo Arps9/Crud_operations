@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>This page Message</h1>
+    <div>
+        <form method="get" action="http://localhost:3000/chat/add">
+        operation on the chats &nbsp; &nbsp;
+         <button>Add chat</button>
+        </form>
+    </div>\
+    <%for(c of chats) {%>
+      <div class="chat">
+        <p>Sender:<%=c.from%></p>
+        <div class="msg">
+           <P>message:<%=c.msg%></P>
+        </div>
+        <p>Reciver:<%=c.to%></p>
+        <p><%=c.created_at%></p>
+        <hr>
+        <div class="row">
+        <a href="http://localhost:3000/chat/edit/<%=c._id%>">Edit</a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+        <form method="post" action="http://localhost:3000/chat/delete/<%=c._id%>?_method=DELETE">
+            <button>Delete</button>
+        </form> 
+        <a href="http://localhost:3000/chat/<%=c._id%>">Show</a>
+         </div>
+       
+      </div>
+        <br>
+        <br>
+        <br>
+        <br>
+    <%}%>
+
+
+</body>
+</html>
